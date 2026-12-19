@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Vehicle Registration Renewal Cost Calculator</title>
+<meta name="description" content="Estimate your UAE vehicle renewal cost: registration fee, insurance, technical test and unpaid fines. Edit every figure to your quote.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/vehicle-renewal-cost-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/vehicle-renewal-cost-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/ar-vehicle-renewal-cost-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to renew a car in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Valid insurance, a passed technical test and usually no unpaid fines."}},{"@type":"Question","name":"Are the default fees official?","acceptedAnswer":{"@type":"Answer","text":"No. They are editable placeholders."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Traffic Fines and Salik Guide</a><a class="lang" href="ar-vehicle-renewal-cost-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Vehicle Renewal Cost Calculator</h1>
+<p class="lead">Add up your car registration renewal costs.</p>
+<form id="f" class="card" novalidate>
+  <label for="reg">Registration fee (AED)</label>
+  <input id="reg" name="reg" type="number" min="0" step="any" inputmode="decimal" placeholder="450" value="450">
+  <label for="ins">Insurance (AED)</label>
+  <input id="ins" name="ins" type="number" min="0" step="any" inputmode="decimal" placeholder="1800" value="1800">
+  <label for="test">Technical test (AED)</label>
+  <input id="test" name="test" type="number" min="0" step="any" inputmode="decimal" placeholder="170" value="170">
+  <label for="other">Other fees (AED)</label>
+  <input id="other" name="other" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="fines">Unpaid fines (AED)</label>
+  <input id="fines" name="fines" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Indicative only.</strong> Fines, black points and toll rates change and differ by emirate. The figures here are commonly published amounts for guidance, not an official fine list. Check your fine on the official traffic police or MOI website or app, and Salik rates on the official Salik site.</div>
+<h2>What a renewal usually includes</h2><p>Renewal typically needs valid insurance, a passed technical test and no unpaid fines. The default amounts are placeholders, so replace them with your own quotes and the current official fees.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What do I need to renew a car in the UAE?</summary><p>Valid insurance, a passed technical test and usually no unpaid fines.</p></details>
+<details><summary>Are the default fees official?</summary><p>No. They are editable placeholders.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Salik cost calculator</a></li><li><a href="traffic-fine-black-points-uae.html">Fines and black points</a></li><li><a href="vehicle-renewal-cost-calculator-uae.html">Vehicle renewal cost</a></li><li><a href="traffic-fine-pay-or-object-checklist.html">Pay or object checklist</a></li><li><a href="examples.html">Fine examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Traffic Fines and Salik Guide · <a href="privacy.html">Privacy</a> · Indicative amounts, not official.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=parseFloat(f.reg.value)||0,b=parseFloat(f.ins.value)||0,c=parseFloat(f.test.value)||0,d=parseFloat(f.other.value)||0,e=parseFloat(f.fines.value)||0;
+var t=a+b+c+d+e;if(t<=0)return fail("Please enter at least one cost.");
+show('<div>Total renewal cost</div><div class="big">'+money(t)+'</div><table><tr><td>Registration fee</td><td>'+money(a)+'</td></tr><tr><td>Insurance</td><td>'+money(b)+'</td></tr><tr><td>Technical test</td><td>'+money(c)+'</td></tr><tr><td>Other</td><td>'+money(d)+'</td></tr><tr><td>Unpaid fines</td><td>'+money(e)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

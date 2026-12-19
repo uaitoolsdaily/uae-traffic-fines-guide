@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salik Calculator Dubai: Monthly Toll Cost for Peak and Off-Peak Crossings</title>
+<meta name="description" content="Free Salik toll calculator for Dubai. Enter daily peak and off-peak crossings and rates to estimate your monthly and yearly Salik cost.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is Salik in Dubai?","acceptedAnswer":{"@type":"Answer","text":"Rates are variable: higher in peak hours, lower off-peak and free overnight. Check the official site for current rates and VAT."}},{"@type":"Question","name":"How do I lower my Salik bill?","acceptedAnswer":{"@type":"Answer","text":"Shift trips to off-peak or overnight windows and avoid unnecessary crossings."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Traffic Fines and Salik Guide</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Dubai Salik Toll Calculator</h1>
+<p class="lead">Estimate your monthly Salik cost from your daily crossings.</p>
+<form id="f" class="card" novalidate>
+  <label for="pk">Peak-hour crossings per day</label>
+  <input id="pk" name="pk" type="number" min="0" step="any" inputmode="decimal" placeholder="2" value="2">
+  <label for="op">Off-peak crossings per day</label>
+  <input id="op" name="op" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="prate">Peak rate (AED, before VAT)</label>
+  <input id="prate" name="prate" type="number" min="0" step="any" inputmode="decimal" placeholder="6" value="6">
+  <label for="orate">Off-peak rate (AED, before VAT)</label>
+  <input id="orate" name="orate" type="number" min="0" step="any" inputmode="decimal" placeholder="4" value="4">
+  <label for="vat">VAT (%)</label>
+  <input id="vat" name="vat" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="days">Days per month</label>
+  <input id="days" name="days" type="number" min="0" step="any" inputmode="decimal" placeholder="22" value="22">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Indicative only.</strong> Fines, black points and toll rates change and differ by emirate. The figures here are commonly published amounts for guidance, not an official fine list. Check your fine on the official traffic police or MOI website or app, and Salik rates on the official Salik site.</div>
+<h2>How Salik pricing works</h2><ul><li>Dubai uses variable pricing: a higher peak rate and a lower off-peak rate, with no charge overnight.</li><li>The rates here are editable defaults (about AED 6 peak and AED 4 off-peak before 5% VAT). Check the official Salik site for the current rates and time windows.</li><li>Every crossing is charged on its own; make sure the number of crossings per day is realistic for your route.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much is Salik in Dubai?</summary><p>Rates are variable: higher in peak hours, lower off-peak and free overnight. Check the official site for current rates and VAT.</p></details>
+<details><summary>How do I lower my Salik bill?</summary><p>Shift trips to off-peak or overnight windows and avoid unnecessary crossings.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Salik cost calculator</a></li><li><a href="traffic-fine-black-points-uae.html">Fines and black points</a></li><li><a href="vehicle-renewal-cost-calculator-uae.html">Vehicle renewal cost</a></li><li><a href="traffic-fine-pay-or-object-checklist.html">Pay or object checklist</a></li><li><a href="examples.html">Fine examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Traffic Fines and Salik Guide · <a href="privacy.html">Privacy</a> · Indicative amounts, not official.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var pk=parseFloat(f.pk.value)||0,op=parseFloat(f.op.value)||0,pr=parseFloat(f.prate.value)||0,or=parseFloat(f.orate.value)||0,d=parseFloat(f.days.value)||0,v=parseFloat(f.vat.value)||0;
+if(d<=0||(pk+op)<=0)return fail("Please enter crossings per day and days per month.");
+var day=(pk*pr+op*or)*(1+v/100),mo=day*d;
+show('<div>Estimated monthly Salik cost</div><div class="big">'+money(mo)+'</div><table><tr><td>Per day</td><td>'+money(day)+'</td></tr><tr><td>Per year</td><td>'+money(mo*12)+'</td></tr><tr><td>Crossings per month</td><td>'+((pk+op)*d)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
